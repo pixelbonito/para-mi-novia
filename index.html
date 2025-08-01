@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi Novia 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #1a1a2e, #0f0f1f);
+      color: #ffd6e0;
+      font-family: 'Quicksand', sans-serif;
+      text-align: center;
+      padding: 2rem;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      color: #ff9aa2;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 1rem auto;
+      line-height: 1.6;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      transform: rotate(45deg);
+      animation: float 10s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: pink;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        bottom: -10%;
+        left: calc(100% * var(--i));
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        bottom: 110%;
+        left: calc(100% * var(--i) + 20px);
+        opacity: 0;
+      }
+    }
+
+    .surprise-button {
+      background-color: #ff9aa2;
+      color: #1a1a2e;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      font-size: 1rem;
+      margin-top: 2rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .surprise-button:hover {
+      transform: scale(1.05);
+    }
+
+    .hidden-msg {
+      display: none;
+      margin-top: 1.5rem;
+      font-size: 1.3rem;
+      color: #ffc9dd;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://pnghq.com/wp-content/uploads/estrellas-png-sin-fondo-transparent-image-download-65297.png') repeat;
+      opacity: 0.1;
+      z-index: -1;
+    }
+    .content {
+      z-index: 1;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    Tu navegador no soporta música de fondo.
+  </audio>
+
+  <div class="stars"></div>
+  
+  <h1>Feliz Día, mi Novia Bonita 💘</h1>
+  <p>
+    Hoy no es un día cualquiera, es el día de la chica más increíble del mundo. ✨<br/>
+    Tú, mi novia preciosa, la razón de mis sonrisas más sinceras, mi abrazo favorito. 🥰<br/>
+    Gracias por hacer cada día más bonito solo con existir. 🫶<br/>
+    Te amo con toda mi ternura, con mis bromas tontas y mi corazoncito entero. 💖
+  </p>
+
+  <button class="surprise-button" onclick="mostrarSorpresa()">Haz clic aquí si me amas 🥺</button>
+  <div class="hidden-msg" id="sorpresa">
+    ¡Sabía que sí! ☺️💞 Te mereces un mundo de cosas lindas y momentos felices. 💌
+  </div>
+
+  <!-- corazones flotando -->
+  <script>
+    for (let i = 0; i < 20; i++) {
+      let heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.setProperty('--i', Math.random());
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.animationDuration = `${6 + Math.random() * 5}s`;
+      document.body.appendChild(heart);
+    }
+
+    function mostrarSorpresa() {
+      const msg = document.getElementById("sorpresa");
+      msg.style.display = "block";
+    }
+  </script>
+</body>
+</html>
